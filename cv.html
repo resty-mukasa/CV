@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resty Mukasa - CV</title>
+    <link rel="stylesheet" href="cvStyle.css">
+>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <button class="print-btn" id="printBtn">
+        <i class="fas fa-print"></i>
+    </button>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <img src="IMG-20251024-WA0028.jpg" alt="Profile Picture" class="profile-img">
+                <h1>Resty Mukasa</h1>
+                <p class="tagline">fashion Designer</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>r.mukasa@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>0789768899</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Katooke Nasaana</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section" id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="card">
+                <p>I'm a passionate about fashion and designing </p>
+                <p>When am not into fashion and design, you can find  me watching korean series, chatting with friends and watching tiktok videos</p>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020 - Present</div>
+                        <h3>Senior decorator</h3>
+                        <h4>Dee fashions</h4>
+                        <p>Lead a team of 5 designers to come up with new clothings at Angie botique</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2018 - 2020</div>
+                        <h3>tailor</h3>
+                        <h4>Shadia fashions</h4>
+                        <p>Developed a design that won a fashion competition at Heroyn gallery</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="section" id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Bachelors of Arts in fashion and design</h3>
+                    <h4>Uganda Martyrs University</h4>
+                    <p>2014 - 2016</p>
+                    <p>Specialized in traditional wears</p>
+                </div>
+               
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-container">
+                <div class="skill">sawing</div>
+                <div class="skill">kneating</div>
+                <div class="skill">embroidery</div>
+                <div class="skill">Marketing </div>
+                
+            </div>
+        </section>
+
+        
+              
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Resty Mukasa All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-codepen"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // Print Functionality
+        const printBtn = document.getElementById('printBtn');
+        printBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        // Skill Animation
+        const skills = document.querySelectorAll('.skill');
+        skills.forEach(skill => {
+            skill.addEventListener('mouseover', () => {
+                skill.style.transform = 'scale(1.1)';
+            });
+            
+            skill.addEventListener('mouseout', () => {
+                skill.style.transform = 'scale(1)';
+            });
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
